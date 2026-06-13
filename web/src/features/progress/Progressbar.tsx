@@ -9,8 +9,9 @@ const useStyles = createStyles((theme) => ({
   container: {
     width: 350,
     height: 45,
-    borderRadius: theme.radius.sm,
-    backgroundColor: theme.colors.dark[5],
+    borderRadius: 0,
+    backgroundColor: theme.colors.dark[7],
+    border: `1px solid ${theme.colors.dark[4]}`,
     overflow: 'hidden',
   },
   wrapper: {
@@ -41,8 +42,10 @@ const useStyles = createStyles((theme) => ({
     overflow: 'hidden',
     whiteSpace: 'nowrap',
     fontSize: 20,
-    color: theme.colors.gray[3],
-    textShadow: theme.shadows.sm,
+    color: theme.colors.dark[0],
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    textShadow: '0 1px 2px rgba(0,0,0,0.9)',
   },
 }));
 

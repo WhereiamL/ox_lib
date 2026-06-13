@@ -54,6 +54,14 @@ const AlertDialog: React.FC = () => {
         overlayOpacity={0.5}
         exitTransitionDuration={150}
         transition="fade"
+        styles={{
+          modal: {
+            backgroundColor: theme.colors.dark[7],
+            border: `1px solid ${theme.colors.dark[4]}`,
+            borderTop: `2px solid ${theme.colors.fivez[6]}`,
+          },
+          title: { textTransform: 'uppercase', fontWeight: 700, letterSpacing: 0.6, color: theme.colors.dark[0] },
+        }}
         title={<ReactMarkdown components={MarkdownComponents}>{dialogData.header}</ReactMarkdown>}
       >
         <Stack className={classes.contentStack}>

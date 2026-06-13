@@ -15,13 +15,15 @@ interface Props {
 
 const useStyles = createStyles((theme, params: { iconColor?: string }) => ({
   buttonContainer: {
-    backgroundColor: theme.colors.dark[6],
-    borderRadius: theme.radius.md,
+    backgroundColor: theme.colors.dark[7],
+    borderRadius: 0,
+    borderLeft: '3px solid transparent',
     padding: 2,
-    height: 60,
+    height: 56,
     scrollMargin: 8,
     '&:focus': {
-      backgroundColor: theme.colors.dark[4],
+      backgroundColor: theme.colors.dark[5],
+      borderLeft: `3px solid ${theme.colors.fivez[6]}`,
       outline: 'none',
     },
   },

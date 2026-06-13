@@ -104,7 +104,10 @@ const InputDialog: React.FC = () => {
         closeOnEscape={fields.options?.allowCancel !== false}
         closeOnClickOutside={false}
         size={fields.options?.size || 'xs'}
-        styles={{ title: { textAlign: 'center', width: '100%', fontSize: 18 } }}
+        styles={{
+          modal: { backgroundColor: '#1c1916', border: '1px solid #464037', borderTop: '2px solid #cf6a2e' },
+          title: { textAlign: 'center', width: '100%', fontSize: 18, textTransform: 'uppercase', fontWeight: 700, letterSpacing: 0.6, color: '#e6e1d6' },
+        }}
         title={fields.heading}
         withCloseButton={false}
         overlayOpacity={0.5}

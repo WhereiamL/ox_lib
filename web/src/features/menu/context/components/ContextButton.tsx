@@ -28,8 +28,12 @@ const useStyles = createStyles((theme, params: { disabled?: boolean; readOnly?: 
     height: 'fit-content',
     width: '100%',
     padding: 10,
+    borderRadius: 0,
+    backgroundColor: theme.colors.dark[7],
+    borderLeft: '3px solid transparent',
     '&:hover': {
-      backgroundColor: params.readOnly ? theme.colors.dark[6] : undefined,
+      backgroundColor: params.readOnly ? theme.colors.dark[7] : theme.colors.dark[5],
+      borderLeft: params.readOnly ? '3px solid transparent' : `3px solid ${theme.colors.fivez[6]}`,
       cursor: params.readOnly ? 'unset' : 'pointer',
     },
     '&:active': {

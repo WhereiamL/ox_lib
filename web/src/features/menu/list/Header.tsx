@@ -4,19 +4,21 @@ import React from 'react';
 const useStyles = createStyles((theme) => ({
   container: {
     textAlign: 'center',
-    borderTopLeftRadius: theme.radius.md,
-    borderTopRightRadius: theme.radius.md,
-    backgroundColor: theme.colors.dark[6],
-    height: 60,
+    borderRadius: 0,
+    backgroundColor: theme.colors.dark[7],
+    borderBottom: `2px solid ${theme.colors.fivez[6]}`,
+    height: 56,
     width: 384,
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
   },
   heading: {
-    fontSize: 24,
+    fontSize: 22,
     textTransform: 'uppercase',
-    fontWeight: 500,
+    fontWeight: 700,
+    letterSpacing: 1,
+    color: theme.colors.dark[0],
   },
 }));
 

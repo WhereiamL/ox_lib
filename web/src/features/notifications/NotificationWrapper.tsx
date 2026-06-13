@@ -1,7 +1,7 @@
 import { useNuiEvent } from '../../hooks/useNuiEvent';
 import { toast, Toaster } from 'react-hot-toast';
 import ReactMarkdown from 'react-markdown';
-import { Box, Center, createStyles, Group, keyframes, RingProgress, Stack, Text, ThemeIcon } from '@mantine/core';
+import { Box, Center, createStyles, Group, keyframes, RingProgress, Stack, Text, ThemeIcon, useMantineTheme } from '@mantine/core';
 import React, { useState } from 'react';
 import tinycolor from 'tinycolor2';
 import type { NotificationProps } from '../../typings';
@@ -10,30 +10,34 @@ import LibIcon from '../../components/LibIcon';
 
 const useStyles = createStyles((theme) => ({
   container: {
-    width: 300,
+    width: 320,
     height: 'fit-content',
-    backgroundColor: theme.colors.dark[6],
+    backgroundColor: theme.colors.dark[7],
     color: theme.colors.dark[0],
-    padding: 12,
-    borderRadius: theme.radius.sm,
+    padding: '12px 14px',
+    borderRadius: 0,
+    border: `1px solid ${theme.colors.dark[4]}`,
     fontFamily: 'Roboto',
-    boxShadow: theme.shadows.sm,
+    boxShadow: '3px 3px 0 rgba(0,0,0,0.45)',
   },
   title: {
-    fontWeight: 500,
+    fontWeight: 700,
+    fontSize: 14,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
     lineHeight: 'normal',
   },
   description: {
     fontSize: 12,
-    color: theme.colors.dark[2],
+    color: theme.colors.dark[1],
     fontFamily: 'Roboto',
-    lineHeight: 'normal',
+    lineHeight: 1.35,
   },
   descriptionOnly: {
     fontSize: 14,
-    color: theme.colors.dark[2],
+    color: theme.colors.dark[1],
     fontFamily: 'Roboto',
-    lineHeight: 'normal',
+    lineHeight: 1.35,
   },
 }));
 
@@ -78,6 +82,7 @@ const durationCircle = keyframes({
 
 const Notifications: React.FC = () => {
   const { classes } = useStyles();
+  const theme = useMantineTheme();
   const [toastKey, setToastKey] = useState(0);
 
   useNuiEvent<NotificationProps>('notify', (data) => {
@@ -126,24 +131,43 @@ const Notifications: React.FC = () => {
           iconColor = 'red.6';
           break;
         case 'success':
-          iconColor = 'teal.6';
+          iconColor = 'lime.6';
           break;
         case 'warning':
           iconColor = 'yellow.6';
           break;
         default:
-          iconColor = 'blue.6';
+          iconColor = 'fivez.6';
           break;
       }
     } else {
       iconColor = tinycolor(data.iconColor).toRgbString();
     }
 
+    // left accent bar colour (resolved to a real hex for raw CSS)
+    let barColor: string;
+    switch (data.type) {
+      case 'error':
+        barColor = theme.colors.red[6];
+        break;
+      case 'success':
+        barColor = theme.colors.lime[6];
+        break;
+      case 'warning':
+        barColor = theme.colors.yellow[6];
+        break;
+      default:
+        barColor = theme.colors.fivez[6];
+        break;
+    }
+    if (data.iconColor) barColor = tinycolor(data.iconColor).toRgbString();
+
     toast.custom(
       (t) => (
         <Box
           sx={{
             animation: getAnimation(t.visible, position),
+            borderLeft: `3px solid ${barColor}`,
             ...data.style,
           }}
           className={`${classes.container}`}

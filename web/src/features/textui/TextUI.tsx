@@ -23,13 +23,15 @@ const useStyles = createStyles((theme, params: { position?: TextUiPosition }) =>
   },
   container: {
     fontSize: 16,
-    padding: 12,
+    padding: '10px 14px',
     margin: 8,
-    backgroundColor: theme.colors.dark[6],
+    backgroundColor: theme.colors.dark[7],
     color: theme.colors.dark[0],
     fontFamily: 'Roboto',
-    borderRadius: theme.radius.sm,
-    boxShadow: theme.shadows.sm,
+    borderRadius: 0,
+    border: `1px solid ${theme.colors.dark[4]}`,
+    borderLeft: `3px solid ${theme.colors.fivez[6]}`,
+    boxShadow: '3px 3px 0 rgba(0,0,0,0.45)',
   },
 }));
 

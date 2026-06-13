@@ -28,14 +28,18 @@ const useStyles = createStyles((theme) => ({
     gap: 6,
   },
   titleContainer: {
-    borderRadius: 4,
+    borderRadius: 0,
     flex: '1 85%',
-    backgroundColor: theme.colors.dark[6],
+    backgroundColor: theme.colors.dark[7],
+    borderBottom: `2px solid ${theme.colors.fivez[6]}`,
   },
   titleText: {
     color: theme.colors.dark[0],
-    padding: 6,
+    padding: 8,
     textAlign: 'center',
+    textTransform: 'uppercase',
+    fontWeight: 700,
+    letterSpacing: 0.8,
   },
   buttonsContainer: {
     height: 560,
